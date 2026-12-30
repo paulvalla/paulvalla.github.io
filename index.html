@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Paul Valla — minimal Three.js starter shell for an upcoming interactive homepage and resume."
+    />
+    <meta name="theme-color" content="#100f0e" />
+    <title>Paul Valla</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23100f0e'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23efede8' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23c8b79f'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="canvas-wrap" class="canvas-wrap">
+      <canvas
+        id="scene-canvas"
+        class="scene-canvas"
+        aria-label="Interactive 3D wheel canvas. Drag to spin or tilt, scroll to rotate, press R to reset view."
+      ></canvas>
+      <div id="webgl-fallback" class="webgl-fallback" hidden>
+        <svg
+          class="fallback-wheel"
+          viewBox="0 0 240 240"
+          role="img"
+          aria-label="Minimal wheel placeholder"
+        >
+          <circle cx="120" cy="120" r="92" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.55" />
+          <circle cx="120" cy="120" r="64" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.28" />
+          <circle cx="120" cy="120" r="4" fill="#c8b79f" />
+          <line x1="120" y1="22" x2="120" y2="34" stroke="#c8b79f" stroke-width="1.2" />
+          <line x1="218" y1="120" x2="206" y2="120" stroke="currentColor" stroke-width="0.9" opacity="0.4" />
+          <line x1="120" y1="218" x2="120" y2="206" stroke="currentColor" stroke-width="0.9" opacity="0.4" />
+          <line x1="22" y1="120" x2="34" y2="120" stroke="currentColor" stroke-width="0.9" opacity="0.4" />
+        </svg>
+        <p class="fallback-note">WebGL unavailable — showing static shell.</p>
+      </div>
+    </div>
+
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="hud">
+      <header class="hud-top">
+        <button id="home-link" class="wordmark" type="button">
+          <span class="wordmark-index">00</span>
+          <span id="site-mark" class="wordmark-label">PV</span>
+        </button>
+
+        <div class="top-controls">
+          <span id="angle-readout" class="readout" aria-live="off">000°</span>
+          <span class="divider" aria-hidden="true">/</span>
+          <button id="reset-btn" class="text-btn" type="button">Reset view</button>
+        </div>
+      </header>
+
+      <main class="hud-main">
+        <section class="identity" aria-label="Homepage title">
+          <h1 id="site-title" class="site-title">Paul Valla</h1>
+          <p id="site-subtitle" class="site-subtitle">
+            Base shell for an interactive homepage &amp; resume.
+          </p>
+        </section>
+
+        <nav id="slot-nav" class="slot-nav" aria-label="Placeholder sections"></nav>
+
+        <aside
+          id="slot-panel"
+          class="slot-panel"
+          aria-live="polite"
+          aria-hidden="true"
+        >
+          <div class="slot-panel-head">
+            <span id="slot-panel-index" class="slot-panel-index">01</span>
+            <span id="slot-panel-status" class="slot-panel-status">Empty slot</span>
+            <button
+              id="slot-panel-close"
+              class="panel-close"
+              type="button"
+              aria-label="Close section preview"
+            >
+              ×
+            </button>
+          </div>
+          <h2 id="slot-panel-title" class="slot-panel-title">About</h2>
+          <p id="slot-panel-body" class="slot-panel-body">
+            Reserved space for future content.
+          </p>
+        </aside>
+      </main>
+
+      <footer class="hud-bottom">
+        <span class="hint">Drag to spin · Scroll to rotate · R to reset</span>
+        <span id="scene-status" class="status-label">Shell ready</span>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
