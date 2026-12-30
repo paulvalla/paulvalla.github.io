@@ -8,7 +8,7 @@ const DEFAULT_ROT_Y = -0.28;
 const MAX_TILT_X = 0.62;
 const DEFAULT_Z = 8.6;
 const MIN_Z = 5.4;
-const MAX_Z = 12.0;
+const MAX_Z = 24.0;
 
 function normalizeDegrees(rad) {
   const raw = (rad * RAD_TO_DEG) % 360;
@@ -263,10 +263,10 @@ export function createWheelScene(canvas, { slots = [], onAngleChange, onReady } 
     const vFov = camera.fov * DEG_TO_RAD;
     const halfH = Math.tan(vFov / 2);
     const halfW = halfH * (width / Math.max(height, 1));
-    // Keep outer wheel + 12 o'clock pointer comfortably inside ~74% of viewport
-    const neededByHeight = 2.95 / halfH;
-    const neededByWidth = 2.85 / halfW;
-    return Math.max(MIN_Z, Math.min(MAX_Z, Math.max(DEFAULT_Z, neededByHeight * 0.9, neededByWidth * 0.9)));
+    // Keep outer wheel + 12 o'clock pointer comfortably inside viewport on all aspect ratios
+    const neededByHeight = 2.75 / halfH;
+    const neededByWidth = 2.7 / halfW;
+    return Math.max(MIN_Z, Math.min(MAX_Z, Math.max(DEFAULT_Z, neededByHeight, neededByWidth)));
   };
 
   const setActiveSlot = (slotId) => {

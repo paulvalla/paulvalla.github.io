@@ -29,6 +29,7 @@ body {
   padding: 0;
   width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
   background-color: var(--bg);
   color: var(--ink);
@@ -112,7 +113,10 @@ body {
   z-index: 2;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  padding: var(--pad-y) var(--pad-x);
+  padding: calc(var(--pad-y) + env(safe-area-inset-top))
+    calc(var(--pad-x) + env(safe-area-inset-right))
+    calc(var(--pad-y) + env(safe-area-inset-bottom))
+    calc(var(--pad-x) + env(safe-area-inset-left));
   pointer-events: none;
 }
 
@@ -412,16 +416,22 @@ button:focus-visible {
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-end;
-    gap: 1.15rem;
+    gap: 1rem;
+    padding-block: 0.9rem;
   }
 
   .slot-nav {
     position: static;
     transform: none;
-    flex-direction: row;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, auto));
     align-items: center;
-    gap: 0.9rem 1.1rem;
+    justify-items: start;
+    gap: 0.45rem 1.75rem;
+  }
+
+  .slot-btn {
+    padding: 0.2rem 0;
   }
 
   .slot-btn::after {
@@ -435,9 +445,23 @@ button:focus-visible {
   }
 
   .slot-panel {
-    top: 1.25rem;
+    top: 0.75rem;
+    padding: 0.9rem 1.05rem 1rem;
     transform: translateY(-8px);
     width: 100%;
+  }
+
+  .slot-panel-head {
+    margin-bottom: 0.55rem;
+  }
+
+  .slot-panel-title {
+    font-size: 1.6rem;
+  }
+
+  .slot-panel-body {
+    margin-top: 0.45rem;
+    font-size: 0.8rem;
   }
 
   .slot-panel.is-open {
